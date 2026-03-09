@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Estadístico de Contraseñas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Simulador Estadístico de Contraseñas</h1>
+      <p>Permutaciones, muestra aleatoria (Fisher-Yates) y entropía aplicada a seguridad.</p>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+        <div>
+          <label for="charsInput">Ingrese caracteres</label>
+          <input id="charsInput" type="text" value="" placeholder="Ej: AF9KXQ2PLMRTZYW" maxlength="100" />
+          <p class="hint">Se ignoran espacios. Longitud máxima para mostrar ejemplos: 100 caracteres.</p>
+        </div>
+
+        <div>
+          <label for="countInput">Permutaciones a mostrar</label>
+          <input id="countInput" type="number" value="50" min="1" max="500" />
+          <p class="hint">Rango sugerido: 1 a 500.</p>
+        </div>
+      </div>
+
+      <button id="analyzeBtn">Analizar</button>
+
+      <section class="results">
+        <article class="card">
+          <h3>n detectado</h3>
+          <div class="value"><span id="nValue">0</span><span class="muted-inline">caracteres</span></div>
+        </article>
+
+        <article class="card">
+          <h3>Total de permutaciones posibles</h3>
+          <div class="value" id="permValue">0</div>
+        </article>
+
+        <article class="card">
+          <h3>Seguridad</h3>
+          <div class="value" id="entropyValue">0 bits</div>
+          <div style="margin-top: 10px;">
+            <span id="securityTag" class="tag">—</span>
+          </div>
+        </article>
+
+        <article class="card examples-card">
+          <h3>Ejemplos de permutaciones</h3>
+          <pre id="examples" class="examples">Complete los campos y presione Analizar.</pre>
+          <p class="small" id="examplesInfo"></p>
+        </article>
+      </section>
+
+      <p class="footer-note">
+        Fórmulas usadas: <strong>factorial</strong> para permutaciones, <strong>Fisher-Yates</strong> para muestras aleatorias,
+        y <strong>entropía = log2(permutaciones)</strong> para estimar complejidad.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
